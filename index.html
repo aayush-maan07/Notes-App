@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="sticky-note.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Notes -->
+        <div class="note-stack">
+
+            <!-- Back Papers -->
+            <div class="note back-one"></div>
+            <div class="note back-two"></div>
+
+            <!-- Main Note -->
+            <div class="note front">
+
+                <div class="note-header">
+                    <h2><i class="fa-solid fa-book-open"></i> My Notes</h2>
+                </div>
+
+                <div class="note-content">
+
+                    <img id="noteImage" alt="Note Image">
+
+                    <h3 id="noteTitle"></h3>
+
+                    <p id="noteDescription"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+
+            <button class="btn add" title="Add Note">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+
+            <button class="btn prev" title="Previous Note">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <button class="btn next" title="Next Note">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <button class="btn delete" title="Delete Note">
+                <i class="fa-solid fa-trash"></i>
+            </button>
+        </div>
+        
+    </div>
+
+    <!-- ================= Popup ================= -->
+
+    <div class="popup hide formPopup">
+
+        <div class="popup-box">
+
+            <div class="popup-header">
+
+                <h2>Create New Note</h2>
+
+                <button id="closepopup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+            </div>
+
+            <form id="noteForm">
+
+                <input autofocus id="title" type="text" placeholder="Enter Note Title">
+
+                <textarea id="notetext" placeholder="Write your note here..."></textarea>
+
+                <div class="optional-image">
+
+                    <input type="url" id="imageUrl" placeholder="Paste image URL...(Optional)" class="hideImage">
+
+                </div>
+
+                <button class="create-btn" type="submit">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Create Note
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

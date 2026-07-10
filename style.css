@@ -1,0 +1,656 @@
+/* ==============================
+        GOOGLE FONT
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ==============================
+        RESET
+============================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+html{
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+    touch-action:manipulation;
+}
+
+body{
+    background:#273338;
+    overflow-x:hidden;
+    overscroll-behavior:none;
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* ==============================
+        MAIN CONTAINER
+============================== */
+
+.container{
+
+    width:100%;
+    min-height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:25px;
+
+    overflow:hidden;
+}
+
+/* ==============================
+        NOTE STACK
+============================== */
+
+.note-stack{
+
+    width:600px;
+    max-width:95%;
+
+    height:650px;
+
+    position:relative;
+
+    margin-bottom:35px;
+}
+
+.note{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    border-radius:18px;
+
+    transition:.35s ease;
+}
+
+/* Paper 3 */
+
+.back-one{
+
+    background:#2B5748;
+
+    top:28px;
+    left:28px;
+
+    transform:rotate(5deg);
+
+    z-index:1;
+}
+
+/* Paper 2 */
+
+.back-two{
+
+    background:#618764;
+
+    top:14px;
+    left:14px;
+
+    transform:rotate(2deg);
+
+    z-index:2;
+}
+
+/* Main */
+
+.front{
+
+    background:#FAF9F6;
+
+    overflow:hidden;
+
+    z-index:3;
+
+    box-shadow:
+    0 35px 60px rgba(0,0,0,.35);
+
+    transform-origin:center;
+}
+
+.front:hover{
+
+    transform:translateY(-8px);
+}
+
+/* ==============================
+        HEADER
+============================== */
+
+.note-header{
+
+    background:#9CB080;
+
+    padding:22px 28px;
+
+    border-bottom:2px solid rgba(0,0,0,.05);
+}
+
+.note-header h2{
+
+    color:#273338;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:30px;
+}
+
+/* ==============================
+        CONTENT
+============================== */
+
+.note-content{
+
+    height:calc(100% - 85px);
+
+    overflow-y:auto;
+
+    padding:28px;
+}
+
+.note-content h3{
+
+    color:#2B5748;
+
+    font-size:26px;
+
+    margin-bottom:18px;
+
+    word-break:break-word;
+}
+
+.note-content p{
+
+    color:#444;
+
+    font-size:17px;
+
+    line-height:1.9;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+}
+
+/* ==============================
+        CONTROLS
+============================== */
+
+.controls{
+
+    display:flex;
+
+    gap:22px;
+}
+
+.btn{
+
+    width:62px;
+    height:62px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#618764;
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    transition:
+        transform .18s ease,
+        background .25s ease,
+        box-shadow .25s ease;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.25);
+
+    user-select:none;
+
+    touch-action:manipulation;
+
+    -webkit-tap-highlight-color:transparent;
+
+    outline:none;
+}
+
+@media (hover:hover){
+
+    .btn:hover{
+
+        background:#9CB080;
+
+        color:#273338;
+
+        transform:translateY(-5px);
+
+    }
+
+    .delete:hover{
+
+        background:#d9534f;
+        color:white;
+
+    }
+
+}
+.btn:active{
+
+    transform:scale(.90);
+
+    box-shadow:0 4px 10px rgba(0,0,0,.2);
+
+}
+
+/* ==============================
+        POPUP
+============================== */
+
+.popup{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(8px);
+
+    transition:
+        opacity .25s ease,
+        visibility .25s ease;
+
+    z-index:100;
+}
+
+.hide{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+}
+
+.popup-box{
+
+    width:500px;
+
+    max-width:92%;
+
+    background:#FAF9F6;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    transform:translateY(20px) scale(.9);
+
+    transition:
+        transform .3s ease;
+
+    box-shadow:0 25px 60px rgba(0,0,0,.35);
+}
+.popup:not(.hide) .popup-box{
+
+    transform:translateY(0) scale(1);
+
+}
+
+/* ==============================
+        POPUP HEADER
+============================== */
+
+.popup-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+}
+
+.popup-header h2{
+
+    color:#2B5748;
+}
+
+#closepopup{
+
+    width:40px;
+    height:40px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    background:#b64141;
+
+    color:white;
+
+    font-size:18px;
+
+    transition:.25s;
+}
+
+#closepopup:hover{
+
+    transform:rotate(90deg);
+
+    background:#922d2d;
+}
+
+/* ==============================
+        FORM
+============================== */
+
+form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+
+input,
+textarea{
+
+    width:100%;
+
+    border:2px solid #9CB080;
+
+    outline:none;
+
+    border-radius:10px;
+
+    padding:14px 16px;
+
+    font-size:16px;
+
+    transition:.25s;
+}
+
+input:focus,
+textarea:focus{
+
+    border-color:#2B5748;
+}
+
+textarea{
+
+    resize:none;
+
+    height:220px;
+}
+
+.create-btn{
+
+    border:none;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    background:#2B5748;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.create-btn:hover{
+
+    background:#618764;
+}
+
+/* ==============================
+        SCROLLBAR
+============================== */
+
+.note-content::-webkit-scrollbar{
+
+    width:8px;
+}
+
+.note-content::-webkit-scrollbar-thumb{
+
+    background:#618764;
+
+    border-radius:20px;
+}
+
+/* ==============================
+        NOTE ANIMATIONS
+============================== */
+
+.slide-left{
+
+    animation:slideLeft .35s ease;
+}
+
+.slide-right{
+
+    animation:slideRight .35s ease;
+}
+
+.pop{
+
+    animation:pop .3s ease;
+}
+
+@keyframes slideLeft{
+
+    0%{
+
+        opacity:0;
+
+        transform:translateX(70px);
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:translateX(0);
+    }
+
+}
+
+@keyframes slideRight{
+
+    0%{
+
+        opacity:0;
+
+        transform:translateX(-70px);
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:translateX(0);
+    }
+
+}
+
+@keyframes pop{
+
+    0%{
+
+        transform:scale(.8);
+    }
+
+    100%{
+
+        transform:scale(1);
+    }
+
+}
+
+/* ==============================
+        TABLET
+============================== */
+
+@media(max-width:768px){
+
+    .note-stack{
+
+        height:520px;
+    }
+
+    .note-header h2{
+
+        font-size:25px;
+    }
+
+    .note-content h3{
+
+        font-size:22px;
+    }
+
+    .note-content p{
+
+        font-size:15px;
+    }
+
+    .btn{
+
+        width:56px;
+        height:56px;
+    }
+
+}
+
+/* ==============================
+        MOBILE
+============================== */
+
+@media(max-width:480px){
+
+    .container{
+
+        padding:15px;
+    }
+
+    .note-stack{
+
+        width:100%;
+        max-width:330px;
+
+        height:430px;
+    }
+
+    .controls{
+
+        gap:14px;
+
+        flex-wrap:wrap;
+    }
+
+    .btn{
+
+        width:52px;
+        height:52px;
+
+        font-size:18px;
+    }
+
+    .note-header{
+
+        padding:18px;
+    }
+
+    .note-header h2{
+
+        font-size:21px;
+    }
+
+    .note-content{
+
+        padding:20px;
+    }
+
+    .note-content h3{
+
+        font-size:18px;
+    }
+
+    .note-content p{
+
+        font-size:14px;
+
+        line-height:1.8;
+    }
+
+    textarea{
+
+        height:170px;
+    }
+
+}
+
+.delete{
+
+    background:#618764;
+    z-index: 100;
+}
+
+.delete:hover{
+
+    background:#d9534f;
+    color:white;
+
+}
+
+#noteImage{
+
+    width:50%;
+    max-height:220px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    margin-bottom:18px;
+
+    display:none;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
